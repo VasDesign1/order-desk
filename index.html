@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Order Desk</title>
+    <script>
+        // Day / Night is remembered per browser; set before the first paint so the page never flashes.
+        try { if (localStorage.getItem("orderDeskMode") === "night") document.documentElement.dataset.mode = "night"; } catch (e) {}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="desk.css">
+    <script src="https://alcdn.msauth.net/browser/2.38.0/js/msal-browser.min.js"></script>
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+
+<!-- SIGN-IN: a counter docket -->
+<main id="deskGate" class="gate">
+    <div class="docket" role="group" aria-label="Sign in">
+        <div class="docket-top">
+            <span class="docket-no">No. <b id="deskDocketNo">000000</b></span>
+            <span id="deskDocketDate"></span>
+        </div>
+        <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 5h28v36l-4.7-3-4.6 3-4.7-3-4.7 3-4.6-3L10 41z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M17 15h14M17 22h14M17 29h8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+        <h1>Order Desk</h1>
+        <p class="docket-lead">Customer emails and counter chats, turned into Wiise sales orders.</p>
+        <div class="tear" aria-hidden="true"></div>
+        <dl class="docket-lines">
+            <div><dt>Order Inbox</dt><dd>Email in, sales order out</dd></div>
+            <div><dt>AI Bot</dt><dd>Counter chat, quote to order</dd></div>
+        </dl>
+        <div id="deskGateMsg" class="gate-msg" role="status"></div>
+        <button id="deskSignIn" class="btn btn-primary gate-btn">Sign in with Microsoft</button>
+        <button id="deskDemo" class="btn btn-ghost gate-btn" style="display:none;">Open with demo data</button>
+        <button id="deskOther" class="btn btn-ghost gate-btn" style="display:none;">Use a different account</button>
+        <p class="docket-foot">Vic Air · same sign-in as Wiise</p>
+    </div>
+</main>
+
+<!-- THE DESK -->
+<div id="deskApp" style="display:none;">
+    <header class="top">
+        <div class="pipe" aria-hidden="true"></div>
+        <div class="top-in">
+            <div class="brand">
+                <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 5h28v36l-4.7-3-4.6 3-4.7-3-4.7 3-4.6-3L10 41z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M17 15h14M17 22h14M17 29h8" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+                <div><div class="brand-name">Order Desk</div><div class="brand-sub">Vic Air</div></div>
+            </div>
+            <nav class="stubs" role="tablist" aria-label="Order Desk">
+                <button class="stub" role="tab" data-desk-tab="orderInbox" aria-selected="false"><span class="stub-name">Order Inbox</span><span class="stub-sub">Email in, sales order out</span></button>
+                <button class="stub" role="tab" data-desk-tab="aiBot" aria-selected="false"><span class="stub-name">AI Bot</span><span class="stub-sub">Counter chat, quote to order</span></button>
+            </nav>
+            <div class="top-right">
+                <button id="deskMode" class="top-btn" title="Switch between the day and night look">Night</button>
+                <span class="who" id="deskWho"></span>
+                <button id="deskOut" class="top-btn">Sign out</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="page">
+        <section data-desk-content="orderInbox" style="display:none;"><div id="oiRoot"></div></section>
+        <section data-desk-content="aiBot" style="display:none;"><div id="abRoot"></div></section>
+    </div>
+    <footer class="foot">Order Desk · works on the same Wiise company, history and rule books as the Order Inbox and AI Bot tabs in the Sales Tool</footer>
+</div>
+
+<!-- Loading card used by both tabs -->
+<div id="busyWrap" role="status" aria-live="polite"><div class="busy-card"><h3 id="busyTitle">Loading…</h3><div class="busy-track"><span class="busy-bar" id="busyBar"></span></div><div class="busy-pct" id="busyPct">0%</div><div class="busy-detail" id="busyDetail"></div></div></div>
+
+<script src="desk.js"></script>
+<!-- The two tabs. These files are straight copies of the ones in the Sales Tool repo. -->
+<script src="order-inbox.js"></script>
+<script src="ai-bot.js"></script>
+<script>deskStart();</script>
+</body>
+</html>
