@@ -227,6 +227,27 @@ function deskSignOut() {
     location.reload();
 }
 
+// The five looks. Each one is only a different set of styles (skins.css); the tabs and what they do are the same.
+const DESK_SKINS = [
+    ["docket",    "Docket",       "Counter paper, ink and copper",        "linear-gradient(135deg, #f3efe6 55%, #b2552a 55%)"],
+    ["control",   "Control Room", "Side menu, dense grid, amber",         "linear-gradient(135deg, #161b22 55%, #ffb000 55%)"],
+    ["blueprint", "Blueprint",    "Drafting sheet, ruled and squared",    "linear-gradient(135deg, #0d2f6b 55%, #ffd43b 55%)"],
+    ["block",     "Block Print",  "Thick outlines, loud colour",          "linear-gradient(135deg, #ffd60a 55%, #111 55%)"],
+    ["soft",      "Soft",         "Rounded, calm, rows as cards",         "linear-gradient(135deg, #eef3f0 55%, #2f7d5b 55%)"],
+];
+function deskSkinNow() { const k = document.documentElement.dataset.skin; return DESK_SKINS.some(x => x[0] === k) ? k : "docket"; }
+function deskSkinSet(k) {
+    document.documentElement.dataset.skin = k;
+    try { localStorage.setItem("orderDeskSkin", k); } catch (e) {}
+    deskSkinDraw();
+}
+function deskSkinDraw() {
+    const now = deskSkinNow(), m = deskEl("deskSkinMenu");
+    deskEl("deskSkin").textContent = "Look: " + DESK_SKINS.find(x => x[0] === now)[1];
+    m.innerHTML = DESK_SKINS.map(x => '<button class="skin-opt' + (x[0] === now ? " on" : "") + '" role="menuitemradio" aria-checked="' + (x[0] === now) + '" data-skin-k="' + x[0] + '"><span class="skin-sw" style="background:' + x[3] + '"></span><span><b>' + x[1] + "</b><small>" + x[2] + "</small></span></button>").join("");
+}
+function deskSkinOpen(open) { deskEl("deskSkinMenu").hidden = !open; deskEl("deskSkin").setAttribute("aria-expanded", open ? "true" : "false"); }
+
 function deskModeLabel() { deskEl("deskMode").textContent = document.documentElement.dataset.mode === "night" ? "Day" : "Night"; }
 
 function deskStart() {
@@ -251,6 +272,12 @@ function deskStart() {
         try { localStorage.setItem("orderDeskMode", night ? "night" : "day"); } catch (e) {}
         deskModeLabel();
     });
+    document.documentElement.dataset.skin = deskSkinNow();
+    deskSkinDraw();
+    deskEl("deskSkin").addEventListener("click", e => { e.stopPropagation(); deskSkinOpen(deskEl("deskSkinMenu").hidden); });
+    deskEl("deskSkinMenu").addEventListener("click", e => { const b = e.target.closest("[data-skin-k]"); if (b) { deskSkinSet(b.dataset.skinK); deskSkinOpen(false); } });
+    document.addEventListener("click", e => { if (!e.target.closest(".skin-pick")) deskSkinOpen(false); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") deskSkinOpen(false); });
     document.querySelectorAll("[data-desk-tab]").forEach(b => b.addEventListener("click", () => deskShowTab(b.dataset.deskTab)));
     window.addEventListener("hashchange", () => { if (deskEl("deskApp").style.display !== "none" && DESK_TABS[location.hash.slice(1)]) deskShowTab(location.hash.slice(1)); });
 

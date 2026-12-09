@@ -8,11 +8,14 @@
     <script>
         // Day / Night is remembered per browser; set before the first paint so the page never flashes.
         try { if (localStorage.getItem("orderDeskMode") === "night") document.documentElement.dataset.mode = "night"; } catch (e) {}
+        // The look ("mod") is remembered the same way. Every look runs the same two tabs; only the appearance changes.
+        try { document.documentElement.dataset.skin = localStorage.getItem("orderDeskSkin") || "docket"; } catch (e) { document.documentElement.dataset.skin = "docket"; }
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&family=JetBrains+Mono:wght@400;600&family=Space+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&family=Archivo+Black&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="desk.css">
+    <link rel="stylesheet" href="skins.css">
     <script src="https://alcdn.msauth.net/browser/2.38.0/js/msal-browser.min.js"></script>
     <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 </head>
@@ -55,6 +58,7 @@
                 <button class="stub" role="tab" data-desk-tab="aiBot" aria-selected="false"><span class="stub-name">AI Bot</span><span class="stub-sub">Counter chat, quote to order</span></button>
             </nav>
             <div class="top-right">
+                <div class="skin-pick"><button id="deskSkin" class="top-btn" aria-haspopup="true" aria-expanded="false" title="Change the whole look of the Order Desk. Everything works the same in every look.">Look</button><div id="deskSkinMenu" class="skin-menu" role="menu" hidden></div></div>
                 <button id="deskMode" class="top-btn" title="Switch between the day and night look">Night</button>
                 <span class="who" id="deskWho"></span>
                 <button id="deskOut" class="top-btn">Sign out</button>

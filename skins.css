@@ -1,0 +1,307 @@
+/* ============================================================
+   skins.css — the four other looks of the Order Desk.
+   "Docket" is desk.css on its own. Each look below is switched on
+   by <html data-skin="…"> and only restyles: the two tabs and what
+   they do are never touched.
+   Short names used in the selectors:
+     T  = every table header cell     D = every table cell
+   ============================================================ */
+
+/* shared: looks that are not the docket have a plain sign-in card */
+html:not([data-skin="docket"]) .docket::before, html:not([data-skin="docket"]) .docket::after,
+html:not([data-skin="docket"]) .tear::before, html:not([data-skin="docket"]) .tear::after { display: none; }
+html:not([data-skin="docket"]) .gate { background: var(--paper); }
+html:not([data-skin="docket"]) .docket { animation-name: card-in; }
+@keyframes card-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+/* ============================================================
+   1. CONTROL ROOM — side menu, square corners, dense grid, amber
+   ============================================================ */
+:root[data-skin="control"] {
+    --paper: #e6e9ed; --sheet: #ffffff; --sheet-2: #f0f2f5; --ink: #14181c; --ink-2: #56606b; --rule: #cdd3da; --rule-2: #a4aeb9;
+    --copper: #c2410c; --copper-2: #9a3412; --copper-tint: rgba(194, 65, 12, .09); --teal: #0f766e; --on-accent: #fff;
+    --band: #10151a; --band-ink: #dfe5ec; --shadow: none;
+    --display: "Barlow Condensed", "Arial Narrow", sans-serif; --body: "Barlow", "Segoe UI", sans-serif; --mono: "JetBrains Mono", Consolas, monospace;
+}
+:root[data-skin="control"][data-mode="night"] {
+    --paper: #0a0e12; --sheet: #12181f; --sheet-2: #19212a; --ink: #d9e0e7; --ink-2: #8794a1; --rule: #26303b; --rule-2: #3b4855;
+    --copper: #ffb000; --copper-2: #ffc94d; --copper-tint: rgba(255, 176, 0, .12); --teal: #2dd4bf; --on-accent: #14100a;
+    --band: #06090c; --band-ink: #d9e0e7;
+}
+html[data-skin="control"] body { font-size: 13.5px; }
+@media (min-width: 901px) {
+    html[data-skin="control"] .top { position: fixed; left: 0; top: 0; bottom: 0; width: 236px; display: flex; flex-direction: column; border-right: 1px solid var(--rule-2); }
+    html[data-skin="control"] .top-in { flex: 1; flex-direction: column; align-items: stretch; gap: 0; padding: 0; margin: 0; max-width: none; }
+    html[data-skin="control"] .brand { padding: 20px 18px; border-bottom: 1px solid rgba(255, 255, 255, .09); }
+    html[data-skin="control"] .stubs { flex-direction: column; align-self: stretch; gap: 0; margin-top: 12px; }
+    html[data-skin="control"] .top-right { margin: auto 0 0; padding: 14px 18px 18px; flex-wrap: wrap; gap: 8px; border-top: 1px solid rgba(255, 255, 255, .09); }
+    html[data-skin="control"] .who { order: -1; width: 100%; max-width: none; }
+    html[data-skin="control"] .page, html[data-skin="control"] .foot { margin-left: 236px; max-width: none; }
+    html[data-skin="control"] .skin-menu { right: auto; left: 0; top: auto; bottom: calc(100% + 9px); }
+    html[data-skin="control"] #oiRoot .oi-src { top: 14px; }
+}
+html[data-skin="control"] .pipe { height: 3px; background: var(--copper); }
+html[data-skin="control"] .brand-name { font: 700 25px/1 var(--display); letter-spacing: .04em; text-transform: uppercase; }
+html[data-skin="control"] .brand .mark { color: var(--copper); }
+html[data-skin="control"] .stub, html[data-skin="control"] .stub:hover { transform: none; border-radius: 0; background: none; padding: 13px 18px; border-left: 3px solid transparent; min-width: 0; }
+html[data-skin="control"] .stub:hover { background: rgba(255, 255, 255, .05); }
+html[data-skin="control"] .stub.on { background: rgba(255, 255, 255, .08); color: var(--band-ink); border-left-color: var(--copper); box-shadow: none; }
+html[data-skin="control"] .stub-name { font: 700 18px/1.1 var(--display); letter-spacing: .06em; text-transform: uppercase; }
+html[data-skin="control"] .top-btn, html[data-skin="control"] .btn, html[data-skin="control"] #oiRoot .oi-btn, html[data-skin="control"] #oiDlg .oi-btn, html[data-skin="control"] #abRoot .ab-btn { border-radius: 2px; text-transform: uppercase; letter-spacing: .05em; font-size: 12px; }
+html[data-skin="control"] .btn-primary, html[data-skin="control"] #abRoot .ab-btn.ab-main { box-shadow: none; }
+html[data-skin="control"] .panel, html[data-skin="control"] #abRoot .ab-panel, html[data-skin="control"] #abRoot .ab-card, html[data-skin="control"] #abRoot .ab-item, html[data-skin="control"] #busyWrap .busy-card, html[data-skin="control"] .skin-menu, html[data-skin="control"] .skin-opt, html[data-skin="control"] .skin-sw { border-radius: 2px; }
+html[data-skin="control"] .panel, html[data-skin="control"] #abRoot .ab-panel { border-color: var(--rule-2); border-top: 3px solid var(--ink); }
+html[data-skin="control"] .panel-header { border-bottom: 1px solid var(--rule-2); padding: 9px 14px; background: var(--sheet-2); }
+html[data-skin="control"] .panel-header h2, html[data-skin="control"] #abRoot .ab-head h2, html[data-skin="control"] #abRoot :is(.ab-start, .ab-side, .ab-hist) h3, html[data-skin="control"] #abRoot .ab-card h4, html[data-skin="control"] #oiRoot .oi-drop b { font-family: var(--display); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+html[data-skin="control"] .panel-header h2 { font-size: 18px; }
+html[data-skin="control"] #abRoot .ab-head h2 { font-size: 30px; }
+/* tables: a full grid, tight rows, dark heading band */
+html[data-skin="control"] :is(th, #oiRoot .oi-lines th, #abRoot table.ab-q th, #abRoot table.ab-h th) { background: var(--ink); color: var(--paper); font: 600 10.5px var(--mono); letter-spacing: .08em; padding: 7px 10px; border: 1px solid var(--ink); opacity: 1; }
+html[data-skin="control"] :is(td, #oiRoot .oi-lines td, #abRoot table.ab-q td, #abRoot table.ab-h td) { padding: 6px 10px; border: 1px solid var(--rule); font-size: 12.5px; }
+html[data-skin="control"] tbody tr:nth-child(even) > td { background: var(--sheet-2); }
+html[data-skin="control"] tbody tr:hover > td { background: var(--copper-tint); }
+html[data-skin="control"] td.num, html[data-skin="control"] #abRoot .ab-r { font-family: var(--mono); font-size: 12px; }
+html[data-skin="control"] #oiRoot #oiHist th.oi-grp[data-g] { background: var(--band); color: var(--copper); font: 700 14px var(--display); letter-spacing: .14em; text-shadow: none; border: 1px solid var(--band); border-bottom: 3px solid var(--copper); }
+html[data-skin="control"] #oiRoot #oiHist tr.oi-sub th[data-g] { background: var(--ink); }
+html[data-skin="control"] #oiRoot .oi-chip, html[data-skin="control"] #oiRoot .oi-doc, html[data-skin="control"] #abRoot .ab-chip { border-radius: 2px; }
+html[data-skin="control"] #oiRoot .oi-drop { border: 1px solid var(--rule-2); border-radius: 2px; background: repeating-linear-gradient(135deg, var(--sheet-2) 0 14px, var(--sheet) 14px 28px); }
+html[data-skin="control"] #oiRoot .oi-in, html[data-skin="control"] #abRoot .ab-in, html[data-skin="control"] #abRoot .ab-grid :is(input, select), html[data-skin="control"] #abRoot .ab-qty { border-radius: 2px; }
+html[data-skin="control"] #oiRoot .oi-row { border-bottom: 1px solid var(--rule); }
+/* chat: square blocks with a signal bar; the quote sits on the left */
+html[data-skin="control"] #abRoot .ab-cols > :last-child { order: -1; }
+html[data-skin="control"] #abRoot .ab-cols { grid-template-columns: minmax(320px, 1fr) minmax(0, 1.25fr); }
+@media (max-width: 1100px) { html[data-skin="control"] #abRoot .ab-cols { grid-template-columns: 1fr; } }
+html[data-skin="control"] #abRoot .ab-b { border-radius: 2px; }
+html[data-skin="control"] #abRoot .ab-b.ab-bot { border: 1px solid var(--rule-2); border-left: 4px solid var(--copper); background: var(--sheet-2); }
+html[data-skin="control"] #abRoot .ab-b.ab-me { background: var(--sheet); color: var(--ink); border: 1px solid var(--ink); border-right: 4px solid var(--ink); }
+html[data-skin="control"] #abRoot .ab-btn.ab-pick, html[data-skin="control"] #abRoot .ab-num { border-radius: 2px; }
+html[data-skin="control"] #abRoot .ab-tot b { font: 700 24px var(--display); }
+html[data-skin="control"] #abRoot .ab-send, html[data-skin="control"] #abRoot .ab-tot { border-top-style: solid; border-top-width: 1px; }
+html[data-skin="control"] .docket { border-radius: 2px; border-top: 5px solid var(--copper); text-align: left; }
+html[data-skin="control"] .docket h1 { font: 700 54px/1 var(--display); text-transform: uppercase; letter-spacing: .03em; }
+html[data-skin="control"] .docket .mark { margin-left: 0; }
+html[data-skin="control"] .docket-lead { margin-left: 0; }
+html[data-skin="control"] .tear { border-top: 1px solid var(--rule-2); }
+html[data-skin="control"] .gate { background: repeating-linear-gradient(135deg, var(--paper) 0 22px, color-mix(in srgb, var(--rule) 45%, var(--paper)) 22px 44px); }
+
+/* ============================================================
+   2. BLUEPRINT — drafting sheet: squared paper, line work, mono lettering
+   ============================================================ */
+:root[data-skin="blueprint"] {
+    --paper: #f4f7fc; --sheet: #ffffff; --sheet-2: #eaf0fb; --ink: #0b3a8c; --ink-2: #4f6fae; --rule: #c3d1ec; --rule-2: #86a2d8;
+    --copper: #c92a2a; --copper-2: #a51e1e; --copper-tint: rgba(11, 58, 140, .07); --teal: #0b3a8c; --on-accent: #fff;
+    --band: #0b3a8c; --band-ink: #f4f7fc; --shadow: none;
+    --display: "Space Mono", "Courier New", monospace; --body: "IBM Plex Sans", "Segoe UI", sans-serif; --mono: "Space Mono", "Courier New", monospace;
+}
+:root[data-skin="blueprint"][data-mode="night"] {
+    --paper: #0c2c66; --sheet: #0f357a; --sheet-2: #0a2759; --ink: #eaf2ff; --ink-2: #a8c0ee; --rule: #3a5fa6; --rule-2: #7d9fdf;
+    --copper: #ffd43b; --copper-2: #ffe27a; --copper-tint: rgba(255, 255, 255, .08); --teal: #7fe3d0; --on-accent: #0c2c66;
+    --band: #081f4a; --band-ink: #eaf2ff;
+}
+html[data-skin="blueprint"] body, html[data-skin="blueprint"]:not([data-skin="docket"]) .gate {
+    background-color: var(--paper);
+    background-image: linear-gradient(color-mix(in srgb, var(--rule) 55%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--rule) 55%, transparent) 1px, transparent 1px);
+    background-size: 26px 26px;
+}
+html[data-skin="blueprint"] .pipe { display: none; }
+html[data-skin="blueprint"] .top { border-bottom: 2px solid var(--copper); }
+html[data-skin="blueprint"] .top-in { align-items: stretch; }
+html[data-skin="blueprint"] .brand { padding: 10px 22px 10px 0; margin-right: 0; border-right: 1px solid rgba(255, 255, 255, .35); }
+html[data-skin="blueprint"] .brand-name { font: 700 19px/1 var(--display); text-transform: uppercase; letter-spacing: .04em; }
+html[data-skin="blueprint"] .brand .mark { color: var(--band-ink); }
+html[data-skin="blueprint"] .stubs { align-self: stretch; gap: 26px; }
+html[data-skin="blueprint"] .stub, html[data-skin="blueprint"] .stub:hover { transform: none; background: none; border-radius: 0; padding: 12px 2px 8px; min-width: 0; border-bottom: 4px solid transparent; opacity: .72; }
+html[data-skin="blueprint"] .stub:hover { opacity: 1; }
+html[data-skin="blueprint"] .stub.on { background: none; color: var(--band-ink); box-shadow: none; border-bottom-color: var(--copper); opacity: 1; }
+html[data-skin="blueprint"] .stub-name { font: 700 15px var(--display); text-transform: uppercase; letter-spacing: .05em; }
+html[data-skin="blueprint"] .top-right { align-self: center; padding: 0; }
+html[data-skin="blueprint"] .top-btn, html[data-skin="blueprint"] .btn, html[data-skin="blueprint"] #oiRoot .oi-btn, html[data-skin="blueprint"] #oiDlg .oi-btn, html[data-skin="blueprint"] #abRoot .ab-btn { border-radius: 0; font-family: var(--mono); font-weight: 700; font-size: 11.5px; text-transform: uppercase; letter-spacing: .04em; }
+html[data-skin="blueprint"] .btn, html[data-skin="blueprint"] #oiRoot .oi-btn, html[data-skin="blueprint"] #abRoot .ab-btn { border: 1.5px solid var(--ink); }
+html[data-skin="blueprint"] .btn-primary, html[data-skin="blueprint"] #abRoot .ab-btn.ab-main { box-shadow: 3px 3px 0 var(--ink); border-color: var(--copper); }
+html[data-skin="blueprint"] .panel, html[data-skin="blueprint"] #abRoot .ab-panel { border: 1.5px solid var(--ink); border-radius: 0; outline: 1px solid var(--ink); outline-offset: 3px; margin-bottom: 26px; overflow: visible; }
+html[data-skin="blueprint"] .panel > .table-scroll, html[data-skin="blueprint"] #abRoot .ab-hist { overflow: auto; }
+html[data-skin="blueprint"] .panel-header { border-bottom: 1.5px solid var(--ink); }
+html[data-skin="blueprint"] .panel-header h2, html[data-skin="blueprint"] #abRoot .ab-head h2, html[data-skin="blueprint"] #abRoot :is(.ab-start, .ab-side, .ab-hist) h3, html[data-skin="blueprint"] #abRoot .ab-card h4, html[data-skin="blueprint"] #oiRoot .oi-drop b { font-family: var(--display); font-weight: 700; text-transform: uppercase; letter-spacing: .03em; }
+html[data-skin="blueprint"] .panel-header h2 { font-size: 15px; }
+html[data-skin="blueprint"] .panel-header h2::before { content: "▸ "; color: var(--copper); }
+html[data-skin="blueprint"] #abRoot .ab-head h2 { font-size: 22px; }
+html[data-skin="blueprint"] #abRoot :is(.ab-start, .ab-side, .ab-hist) h3 { font-size: 15px; }
+html[data-skin="blueprint"] #abRoot :is(.ab-card, .ab-item, .ab-b, .ab-in, .ab-qty, .ab-chip, .ab-num, .ab-btn.ab-pick), html[data-skin="blueprint"] #abRoot .ab-grid :is(input, select), html[data-skin="blueprint"] #oiRoot :is(.oi-in, .oi-drop, .oi-chip, .oi-doc, .oi-view), html[data-skin="blueprint"] #busyWrap .busy-card, html[data-skin="blueprint"] .skin-menu, html[data-skin="blueprint"] .skin-opt, html[data-skin="blueprint"] .skin-sw { border-radius: 0; }
+/* tables: ruled both ways with dashed lines, no fills */
+html[data-skin="blueprint"] :is(th, #oiRoot .oi-lines th, #abRoot table.ab-q th, #abRoot table.ab-h th) { background: none; color: var(--ink); font: 700 10.5px var(--mono); letter-spacing: .06em; border-bottom: 2px solid var(--ink); border-right: 1px dashed var(--rule-2); opacity: 1; }
+html[data-skin="blueprint"] :is(td, #oiRoot .oi-lines td, #abRoot table.ab-q td, #abRoot table.ab-h td) { border-bottom: 1px dashed var(--rule-2); border-right: 1px dashed var(--rule); }
+html[data-skin="blueprint"] :is(td, th):last-child { border-right: 0; }
+html[data-skin="blueprint"] #oiRoot #oiHist th.oi-grp[data-g] { background: none; color: var(--ink); text-shadow: none; font: 700 11px var(--mono); letter-spacing: .2em; border: 1.5px solid var(--ink); border-left-width: 1.5px; }
+html[data-skin="blueprint"] #oiRoot #oiHist th.oi-grp[data-g]:hover { background: var(--sheet-2); filter: none; }
+html[data-skin="blueprint"] #oiRoot #oiHist tr.oi-sub th[data-g] { background: none; }
+html[data-skin="blueprint"] #oiRoot .oi-drop { border: 1.5px dashed var(--ink); background: none; }
+html[data-skin="blueprint"] #oiRoot .oi-row { border-bottom: 1px dashed var(--rule-2); }
+html[data-skin="blueprint"] #oiRoot .oi-list tr.on td { background: var(--sheet-2); }
+/* the draft sits on the left, the original email on the right */
+html[data-skin="blueprint"] #oiRoot .oi-two > .oi-src { order: 2; }
+html[data-skin="blueprint"] #oiRoot .oi-two { grid-template-columns: minmax(520px, 1.25fr) minmax(340px, 1fr); }
+@media (max-width: 1250px) { html[data-skin="blueprint"] #oiRoot .oi-two { grid-template-columns: 1fr; } }
+/* chat: notes with a clipped corner */
+html[data-skin="blueprint"] #abRoot .ab-b { clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%); padding-right: 18px; }
+html[data-skin="blueprint"] #abRoot .ab-b.ab-bot { background: var(--sheet-2); border: 0; border-left: 3px solid var(--ink); }
+html[data-skin="blueprint"] #abRoot .ab-b.ab-me { background: var(--ink); color: var(--sheet); }
+html[data-skin="blueprint"] #abRoot .ab-tot b { font: 700 19px var(--display); color: var(--copper); }
+html[data-skin="blueprint"] #abRoot .ab-btn.ab-pick { color: var(--ink); border-color: var(--ink); }
+html[data-skin="blueprint"] .foot { border: 1.5px solid var(--ink); background: var(--sheet); padding: 8px 14px; margin: 0 22px 26px auto; max-width: 720px; text-transform: uppercase; }
+html[data-skin="blueprint"] .docket { border: 1.5px solid var(--ink); outline: 1px solid var(--ink); outline-offset: 5px; box-shadow: none; }
+html[data-skin="blueprint"] .docket h1 { font: 700 34px/1.1 var(--display); text-transform: uppercase; }
+html[data-skin="blueprint"] .docket .mark { color: var(--ink); }
+html[data-skin="blueprint"] .tear { border-top: 1.5px solid var(--ink); }
+
+/* ============================================================
+   3. BLOCK PRINT — thick outlines, hard shadows, loud colour
+   ============================================================ */
+:root[data-skin="block"] {
+    --paper: #fbf3df; --sheet: #ffffff; --sheet-2: #ffe566; --ink: #111111; --ink-2: #3d3d3d; --rule: #111111; --rule-2: #111111;
+    --copper: #ff5a36; --copper-2: #e03e1c; --copper-tint: rgba(255, 214, 10, .35); --teal: #00916e; --on-accent: #111;
+    --band: #ffd60a; --band-ink: #111111; --shadow: 6px 6px 0 #111;
+    --display: "Archivo Black", "Arial Black", sans-serif; --body: "Space Grotesk", "Segoe UI", sans-serif; --mono: "Space Mono", Consolas, monospace;
+}
+:root[data-skin="block"][data-mode="night"] {
+    --paper: #131313; --sheet: #1f1f1f; --sheet-2: #33301a; --ink: #f7f3e8; --ink-2: #c9c4b6; --rule: #f7f3e8; --rule-2: #f7f3e8;
+    --copper: #ffd60a; --copper-2: #ffe566; --copper-tint: rgba(255, 214, 10, .16); --teal: #3ddc97; --on-accent: #111;
+    --band: #1f1f1f; --band-ink: #f7f3e8; --shadow: 6px 6px 0 #ffd60a;
+}
+html[data-skin="block"] .pipe { display: none; }
+html[data-skin="block"] .top { border-bottom: 3px solid var(--ink); }
+html[data-skin="block"] .top-in { align-items: center; padding-top: 10px; padding-bottom: 10px; }
+html[data-skin="block"] .brand { padding: 0; }
+html[data-skin="block"] .brand .mark { color: var(--band-ink); }
+html[data-skin="block"] .brand-name { font: 400 24px/1 var(--display); letter-spacing: -.02em; }
+html[data-skin="block"] .stubs { align-self: center; gap: 12px; }
+html[data-skin="block"] .stub, html[data-skin="block"] .stub:hover { transform: none; min-width: 0; padding: 8px 18px; border: 3px solid var(--ink); border-radius: 12px; background: var(--sheet); color: var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+html[data-skin="block"] .stub:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--ink); }
+html[data-skin="block"] .stub.on { background: var(--ink); color: var(--sheet); box-shadow: 4px 4px 0 var(--copper); }
+html[data-skin="block"] .stub-name { font: 400 15px var(--display); }
+html[data-skin="block"] .stub-sub { font-family: var(--body); font-weight: 500; }
+html[data-skin="block"] .top-right { padding: 0; }
+html[data-skin="block"] .top-btn { border: 2.5px solid var(--ink); border-radius: 10px; background: var(--sheet); color: var(--ink); font-weight: 700; }
+html[data-skin="block"] .btn, html[data-skin="block"] #oiRoot .oi-btn, html[data-skin="block"] #oiDlg .oi-btn, html[data-skin="block"] #abRoot .ab-btn { border: 2.5px solid var(--ink); border-radius: 10px; font-weight: 700; box-shadow: 3px 3px 0 var(--ink); background: var(--sheet); color: var(--ink); }
+html[data-skin="block"] :is(.btn, #oiRoot .oi-btn, #abRoot .ab-btn):active { transform: translate(3px, 3px); box-shadow: none; }
+html[data-skin="block"] .btn-primary, html[data-skin="block"] #abRoot .ab-btn.ab-main { background: var(--copper); color: var(--on-accent); }
+html[data-skin="block"] #abRoot .ab-btn.ab-go { background: var(--teal); color: #111; }
+html[data-skin="block"] #oiRoot .oi-btn.active { background: var(--ink); color: var(--sheet); }
+html[data-skin="block"] #oiDlg .oi-btn { color: #111; background: #fff; }
+html[data-skin="block"] .panel, html[data-skin="block"] #abRoot .ab-panel { border: 3px solid var(--ink); border-radius: 16px; box-shadow: var(--shadow); margin-bottom: 26px; }
+html[data-skin="block"] .panel-header { border-bottom: 3px solid var(--ink); background: var(--sheet-2); }
+html[data-skin="block"] .panel-header h2, html[data-skin="block"] #abRoot .ab-head h2, html[data-skin="block"] #abRoot :is(.ab-start, .ab-side, .ab-hist) h3, html[data-skin="block"] #abRoot .ab-card h4, html[data-skin="block"] #oiRoot .oi-drop b { font-family: var(--display); font-weight: 400; letter-spacing: -.01em; }
+html[data-skin="block"] .panel-header h2 { font-size: 20px; }
+html[data-skin="block"] #abRoot .ab-head h2 { font-size: 34px; }
+/* tables: yellow heading, heavy rules */
+html[data-skin="block"] :is(th, #oiRoot .oi-lines th, #abRoot table.ab-q th, #abRoot table.ab-h th) { background: var(--sheet-2); color: var(--ink); font: 700 11.5px var(--body); letter-spacing: .04em; border-bottom: 3px solid var(--ink); opacity: 1; }
+html[data-skin="block"] :is(td, #oiRoot .oi-lines td, #abRoot table.ab-q td, #abRoot table.ab-h td) { border-bottom: 2px solid var(--ink); font-weight: 500; }
+html[data-skin="block"] #oiRoot #oiHist th.oi-grp[data-g] { color: #111; text-shadow: none; font: 400 13px var(--display); letter-spacing: .06em; border: 0; border-bottom: 3px solid var(--ink); border-right: 3px solid var(--ink); }
+html[data-skin="block"] #oiRoot #oiHist th.oi-grp[data-g="email"] { background: #7cc6ff; } html[data-skin="block"] #oiRoot #oiHist th.oi-grp[data-g="order"] { background: #5ee6a8; }
+html[data-skin="block"] #oiRoot #oiHist th.oi-grp[data-g="docs"] { background: #ff9ec4; } html[data-skin="block"] #oiRoot #oiHist th.oi-grp[data-g="ai"] { background: #c9a7ff; border-right: 0; }
+html[data-skin="block"] #oiRoot #oiHist tr.oi-sub th[data-g] { background: var(--sheet-2); }
+html[data-skin="block"] #oiRoot .oi-chip, html[data-skin="block"] #abRoot .ab-chip { border: 2px solid var(--ink); border-radius: 8px; font-family: var(--body); }
+html[data-skin="block"] #oiRoot .oi-drop { border: 3px dashed var(--ink); border-radius: 16px; background: var(--sheet); }
+html[data-skin="block"] #oiRoot .oi-drop.over { background: var(--sheet-2); }
+html[data-skin="block"] #oiRoot .oi-in, html[data-skin="block"] #abRoot .ab-in, html[data-skin="block"] #abRoot .ab-grid :is(input, select), html[data-skin="block"] #abRoot .ab-qty { border: 2.5px solid #111; border-radius: 10px; }
+html[data-skin="block"] #oiRoot .oi-row { border-bottom: 2px solid var(--ink); }
+html[data-skin="block"] #oiRoot .oi-row > label { font: 700 12px var(--body); color: var(--ink); }
+html[data-skin="block"] #oiRoot .oi-list tr.on td { background: var(--sheet-2); }
+html[data-skin="block"] #abRoot .ab-card, html[data-skin="block"] #abRoot .ab-item { border: 2.5px solid var(--ink); border-radius: 12px; }
+html[data-skin="block"] #abRoot .ab-item { background: var(--sheet); box-shadow: 3px 3px 0 var(--ink); }
+html[data-skin="block"] #abRoot .ab-b { border: 2.5px solid var(--ink); border-radius: 14px; font-weight: 500; }
+html[data-skin="block"] #abRoot .ab-b.ab-bot { background: var(--sheet); box-shadow: 4px 4px 0 var(--ink); border-bottom-left-radius: 0; }
+html[data-skin="block"] #abRoot .ab-b.ab-me { background: var(--copper); color: var(--on-accent); box-shadow: -4px 4px 0 var(--ink); border-bottom-right-radius: 0; }
+html[data-skin="block"] #abRoot .ab-send, html[data-skin="block"] #abRoot .ab-tot { border-top: 3px solid var(--ink); }
+html[data-skin="block"] #abRoot .ab-tot b { font: 400 24px var(--display); color: var(--ink); background: var(--sheet-2); padding: 0 8px; border: 2.5px solid var(--ink); border-radius: 8px; }
+html[data-skin="block"] #abRoot .ab-btn.ab-pick { border-radius: 999px; color: var(--ink); border-color: var(--ink); }
+html[data-skin="block"] #abRoot .ab-num { border: 2px solid var(--ink); }
+html[data-skin="block"] .skin-menu { border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); border-radius: 14px; }
+html[data-skin="block"] .docket { border: 3px solid var(--ink); border-radius: 22px; box-shadow: 10px 10px 0 var(--ink); }
+html[data-skin="block"] .docket h1 { font: 400 46px/1 var(--display); letter-spacing: -.03em; }
+html[data-skin="block"] .docket .mark { color: var(--ink); }
+html[data-skin="block"] .tear { border-top: 3px solid var(--ink); }
+html[data-skin="block"] .gate { background: var(--band); }
+html[data-skin="block"] #busyWrap .busy-card { border: 3px solid var(--ink); border-radius: 16px; box-shadow: 8px 8px 0 var(--ink); }
+
+/* ============================================================
+   4. SOFT — rounded and calm: floating menu, rows shown as cards
+   ============================================================ */
+:root[data-skin="soft"] {
+    --paper: #edf2ef; --sheet: #ffffff; --sheet-2: #f3f7f4; --ink: #22312b; --ink-2: #6a7c74; --rule: #e2eae5; --rule-2: #c6d4cc;
+    --copper: #2f7d5b; --copper-2: #24634a; --copper-tint: rgba(47, 125, 91, .10); --teal: #2f7d5b; --on-accent: #fff;
+    --band: #ffffff; --band-ink: #22312b; --shadow: 0 14px 40px -22px rgba(34, 49, 43, .45);
+    --display: "DM Sans", "Segoe UI", sans-serif; --body: "DM Sans", "Segoe UI", sans-serif; --mono: "DM Mono", Consolas, monospace;
+}
+:root[data-skin="soft"][data-mode="night"] {
+    --paper: #131b21; --sheet: #1c2730; --sheet-2: #24313b; --ink: #e5edef; --ink-2: #94a6ac; --rule: #2b3944; --rule-2: #3e505c;
+    --copper: #7fd1ae; --copper-2: #a0e0c5; --copper-tint: rgba(127, 209, 174, .13); --teal: #7fd1ae; --on-accent: #10201a;
+    --band: #1c2730; --band-ink: #e5edef; --shadow: 0 14px 40px -20px rgba(0, 0, 0, .8);
+}
+html[data-skin="soft"] body { font-size: 14.5px; }
+html[data-skin="soft"] .pipe { display: none; }
+html[data-skin="soft"] .top { background: linear-gradient(var(--paper) 78%, transparent); padding: 14px 18px 12px; }
+html[data-skin="soft"] .top-in { background: var(--band); border-radius: 999px; box-shadow: var(--shadow); align-items: center; padding: 8px 14px 8px 22px; max-width: 1180px; }
+html[data-skin="soft"] .brand { padding: 0; }
+html[data-skin="soft"] .brand .mark { color: var(--copper); }
+html[data-skin="soft"] .brand-name { font: 700 19px/1 var(--display); letter-spacing: -.02em; }
+html[data-skin="soft"] .brand-sub { display: none; }
+html[data-skin="soft"] .stubs { align-self: center; gap: 2px; padding: 4px; border-radius: 999px; background: var(--sheet-2); margin: 0 auto; }
+html[data-skin="soft"] .stub, html[data-skin="soft"] .stub:hover { transform: none; min-width: 0; padding: 8px 22px; border-radius: 999px; background: none; color: var(--ink-2); }
+html[data-skin="soft"] .stub:hover { color: var(--ink); }
+html[data-skin="soft"] .stub.on { background: var(--copper); color: var(--on-accent); box-shadow: none; }
+html[data-skin="soft"] .stub-name { font: 600 14.5px var(--display); }
+html[data-skin="soft"] .stub-sub { display: none; }
+html[data-skin="soft"] .top-right { margin-left: 0; padding: 0; }
+html[data-skin="soft"] .top-btn { border-radius: 999px; border-color: var(--rule-2); padding: 6px 14px; }
+html[data-skin="soft"] .page { padding-top: 26px; max-width: 1500px; }
+html[data-skin="soft"] .foot { max-width: 1500px; text-align: center; }
+html[data-skin="soft"] .btn, html[data-skin="soft"] #oiRoot .oi-btn, html[data-skin="soft"] #oiDlg .oi-btn, html[data-skin="soft"] #abRoot .ab-btn { border-radius: 999px; padding-left: 16px; padding-right: 16px; }
+html[data-skin="soft"] .btn-primary, html[data-skin="soft"] #abRoot .ab-btn.ab-main { box-shadow: 0 8px 18px -8px var(--copper); }
+html[data-skin="soft"] .panel, html[data-skin="soft"] #abRoot .ab-panel { border: 0; border-radius: 24px; box-shadow: var(--shadow); margin-bottom: 22px; }
+html[data-skin="soft"] .panel-header { border-bottom: 0; padding: 20px 24px 8px; }
+html[data-skin="soft"] .panel-header h2, html[data-skin="soft"] #abRoot .ab-head h2, html[data-skin="soft"] #abRoot :is(.ab-start, .ab-side, .ab-hist) h3, html[data-skin="soft"] #abRoot .ab-card h4, html[data-skin="soft"] #oiRoot .oi-drop b { font-family: var(--display); font-weight: 700; letter-spacing: -.02em; }
+html[data-skin="soft"] .panel-header h2 { font-size: 21px; }
+html[data-skin="soft"] #abRoot .ab-head h2 { font-size: 30px; }
+html[data-skin="soft"] #abRoot .ab-start { border-top: 0; padding: 28px 30px; }
+html[data-skin="soft"] #abRoot .ab-side, html[data-skin="soft"] #abRoot .ab-hist { padding: 20px 24px; }
+html[data-skin="soft"] #oiRoot #oiForm { padding: 4px 24px 22px; } html[data-skin="soft"] #oiRoot #oiSrc { padding: 12px 20px 20px; }
+/* tables: no grid at all; the lists (emails, history) become one soft card per row */
+html[data-skin="soft"] :is(th, #oiRoot .oi-lines th, #abRoot table.ab-q th, #abRoot table.ab-h th) { background: none; color: var(--ink-2); font: 600 12px var(--body); text-transform: none; letter-spacing: 0; border-bottom: 0; opacity: 1; }
+html[data-skin="soft"] :is(td, #oiRoot .oi-lines td, #abRoot table.ab-q td, #abRoot table.ab-h td) { border-bottom: 1px solid var(--rule); }
+html[data-skin="soft"] .table-scroll { padding: 0 16px 8px; }
+html[data-skin="soft"] table.ds-table, html[data-skin="soft"] #abRoot table.ab-h { border-collapse: separate; border-spacing: 0 7px; }
+html[data-skin="soft"] table.ds-table tbody td, html[data-skin="soft"] #abRoot table.ab-h tbody td { background: var(--sheet-2); border-bottom: 0; padding-top: 12px; padding-bottom: 12px; }
+html[data-skin="soft"] table.ds-table tbody td:first-child, html[data-skin="soft"] #abRoot table.ab-h tbody td:first-child { border-radius: 14px 0 0 14px; }
+html[data-skin="soft"] table.ds-table tbody td:last-child, html[data-skin="soft"] #abRoot table.ab-h tbody td:last-child { border-radius: 0 14px 14px 0; }
+html[data-skin="soft"] table.ds-table tbody td:only-child, html[data-skin="soft"] #abRoot table.ab-h tbody td:only-child { border-radius: 14px; }
+html[data-skin="soft"] table.ds-table tbody tr:hover > td, html[data-skin="soft"] #abRoot table.ab-h tr.ab-hr:hover td { background: color-mix(in srgb, var(--copper) 14%, var(--sheet-2)); }
+html[data-skin="soft"] #oiRoot .oi-list tr.on td { background: color-mix(in srgb, var(--copper) 18%, var(--sheet-2)); }
+html[data-skin="soft"] #oiRoot .oi-list tr.on td:first-child { box-shadow: none; }
+html[data-skin="soft"] #oiRoot #oiHist th.oi-grp[data-g] { color: var(--ink); text-shadow: none; font: 700 12px var(--body); letter-spacing: .02em; border: 0; border-radius: 999px; background-clip: padding-box; border-left: 4px solid var(--sheet); border-right: 4px solid var(--sheet); }
+html[data-skin="soft"] #oiRoot #oiHist th.oi-grp[data-g="email"] { background-color: #d5e6f5; } html[data-skin="soft"] #oiRoot #oiHist th.oi-grp[data-g="order"] { background-color: #d3ecd9; }
+html[data-skin="soft"] #oiRoot #oiHist th.oi-grp[data-g="docs"] { background-color: #f5e3d0; } html[data-skin="soft"] #oiRoot #oiHist th.oi-grp[data-g="ai"] { background-color: #e4dcf5; }
+html[data-skin="soft"][data-mode="night"] #oiRoot #oiHist th.oi-grp[data-g] { color: #16212a; }
+html[data-skin="soft"] #oiRoot #oiHist tr.oi-sub th[data-g] { background: none; }
+html[data-skin="soft"] #oiRoot .oi-chip, html[data-skin="soft"] #oiRoot .oi-doc, html[data-skin="soft"] #abRoot .ab-chip { border-radius: 999px; font-family: var(--body); letter-spacing: 0; }
+html[data-skin="soft"] #oiRoot .oi-drop { border: 2px dashed var(--rule-2); border-radius: 20px; margin: 8px 20px 20px; padding: 38px 18px; }
+html[data-skin="soft"] #oiRoot .oi-in, html[data-skin="soft"] #abRoot .ab-in, html[data-skin="soft"] #abRoot .ab-grid :is(input, select), html[data-skin="soft"] #abRoot .ab-qty { border-radius: 12px; border-color: var(--rule-2); }
+/* the draft form: each label sits above its field */
+html[data-skin="soft"] #oiRoot .oi-row { grid-template-columns: 1fr; gap: 4px; border-bottom: 0; padding: 10px 0; }
+html[data-skin="soft"] #oiRoot .oi-row > label { padding-top: 0; font: 600 12.5px var(--body); text-transform: none; letter-spacing: 0; color: var(--ink-2); }
+/* chat: round bubbles */
+html[data-skin="soft"] #abRoot .ab-b { border-radius: 22px; padding: 11px 17px; }
+html[data-skin="soft"] #abRoot .ab-b.ab-bot { background: var(--sheet-2); border: 0; border-bottom-left-radius: 6px; }
+html[data-skin="soft"] #abRoot .ab-b.ab-me { background: var(--copper); color: var(--on-accent); border-bottom-right-radius: 6px; }
+html[data-skin="soft"] #abRoot .ab-card, html[data-skin="soft"] #abRoot .ab-item { border-radius: 18px; border-color: var(--rule); }
+html[data-skin="soft"] #abRoot .ab-item { border: 0; }
+html[data-skin="soft"] #abRoot .ab-send { border-top: 0; padding: 14px 16px 16px; }
+html[data-skin="soft"] #abRoot .ab-tot { border-top: 0; background: var(--sheet-2); border-radius: 14px; padding: 12px 16px; }
+html[data-skin="soft"] #abRoot .ab-tot b { font: 700 20px var(--display); color: var(--copper-2); }
+html[data-skin="soft"] #abRoot .ab-btn.ab-pick { color: var(--copper-2); }
+html[data-skin="soft"] .skin-menu { border: 0; border-radius: 18px; padding: 8px; box-shadow: var(--shadow), 0 0 0 1px var(--rule); }
+html[data-skin="soft"] .skin-opt { border-radius: 12px; } html[data-skin="soft"] .skin-sw { border-radius: 50%; }
+html[data-skin="soft"] .docket { border-radius: 30px; box-shadow: var(--shadow); padding: 30px 38px 34px; }
+html[data-skin="soft"] .docket h1 { font: 700 40px/1.1 var(--display); letter-spacing: -.03em; }
+html[data-skin="soft"] .tear { border-top: 1px solid var(--rule); margin: 24px 0; }
+html[data-skin="soft"] #busyWrap .busy-card { border-radius: 24px; border-top: 0; }
+@media (max-width: 900px) { html[data-skin="soft"] .top-in { border-radius: 24px; padding: 12px 16px; } html[data-skin="soft"] .stubs { margin: 6px 0 0; } }
