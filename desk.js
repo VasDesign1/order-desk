@@ -200,6 +200,7 @@ function deskShowTab(name) {
     if (location.hash.slice(1) !== name) history.replaceState(null, "", "#" + name);
     document.title = (name === "aiBot" ? "AI Bot" : "Order Inbox") + " · Order Desk";
     DESK_TABS[name]();
+    if (window.deskViews) window.deskViews.refresh();
 }
 
 function deskGateMsg(text, bad) { const m = deskEl("deskGateMsg"); m.textContent = text || ""; m.classList.toggle("bad", !!bad); }
@@ -229,6 +230,11 @@ function deskSignOut() {
 
 // The five looks. Each one is only a different set of styles (skins.css); the tabs and what they do are the same.
 const DESK_SKINS = [
+    ["pulse",     "Pulse",        "Side menu · history as figures and charts",   "linear-gradient(135deg, #f5f7fb 55%, #2563eb 55%)", "layout"],
+    ["flow",      "Flow",         "Inbox rail on the left · history as a board", "linear-gradient(135deg, #fff7f0 55%, #ea5a2a 55%)", "layout"],
+    ["journal",   "Journal",      "One centred column · history as a timeline",  "linear-gradient(135deg, #f7f2e8 55%, #8c2f39 55%)", "layout"],
+    ["almanac",   "Almanac",      "Add button in the corner · history as a calendar", "linear-gradient(135deg, #0f3d4a 55%, #e9a23b 55%)", "layout"],
+    ["mailroom",  "Mailroom",     "Slim toolbar · history with a reading pane",  "linear-gradient(135deg, #eceef3 55%, #6d4aff 55%)", "layout"],
     ["docket",    "Docket",       "Counter paper, ink and copper",        "linear-gradient(135deg, #f3efe6 55%, #b2552a 55%)"],
     ["control",   "Control Room", "Side menu, dense grid, amber",         "linear-gradient(135deg, #161b22 55%, #ffb000 55%)"],
     ["blueprint", "Blueprint",    "Drafting sheet, ruled and squared",    "linear-gradient(135deg, #0d2f6b 55%, #ffd43b 55%)"],
@@ -240,11 +246,13 @@ function deskSkinSet(k) {
     document.documentElement.dataset.skin = k;
     try { localStorage.setItem("orderDeskSkin", k); } catch (e) {}
     deskSkinDraw();
+    if (window.deskViews) window.deskViews.refresh();
 }
 function deskSkinDraw() {
     const now = deskSkinNow(), m = deskEl("deskSkinMenu");
     deskEl("deskSkin").textContent = "Look: " + DESK_SKINS.find(x => x[0] === now)[1];
-    m.innerHTML = DESK_SKINS.map(x => '<button class="skin-opt' + (x[0] === now ? " on" : "") + '" role="menuitemradio" aria-checked="' + (x[0] === now) + '" data-skin-k="' + x[0] + '"><span class="skin-sw" style="background:' + x[3] + '"></span><span><b>' + x[1] + "</b><small>" + x[2] + "</small></span></button>").join("");
+    const opt = x => '<button class="skin-opt' + (x[0] === now ? " on" : "") + '" role="menuitemradio" aria-checked="' + (x[0] === now) + '" data-skin-k="' + x[0] + '"><span class="skin-sw" style="background:' + x[3] + '"></span><span><b>' + x[1] + "</b><small>" + x[2] + "</small></span></button>";
+    m.innerHTML = '<div class="skin-h">Layouts: a different way to work</div>' + DESK_SKINS.filter(x => x[4]).map(opt).join("") + '<div class="skin-h">Themes: the same layout, restyled</div>' + DESK_SKINS.filter(x => !x[4]).map(opt).join("");
 }
 function deskSkinOpen(open) { deskEl("deskSkinMenu").hidden = !open; deskEl("deskSkin").setAttribute("aria-expanded", open ? "true" : "false"); }
 

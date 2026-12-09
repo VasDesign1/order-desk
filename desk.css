@@ -238,3 +238,6 @@ html #abRoot .ab-qty { border-color: var(--rule-2); }
 .skin-opt b { display: block; font-size: 13.5px; }
 .skin-opt small { display: block; font-size: 11.5px; color: var(--ink-2); }
 html #oiRoot .oi-src { top: 84px; }
+.skin-menu { width: 318px; max-height: calc(100vh - 90px); overflow-y: auto; }
+.skin-h { padding: 9px 9px 4px; font: 600 10.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+#deskAi, .dv, .desk-aipop { display: none; }
